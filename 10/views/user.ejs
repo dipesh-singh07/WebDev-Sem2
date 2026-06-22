@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>User Page....</h1>
+    <h1>name : <%=dipesh.name%></h1>
+    <p>roll no. : <%=dipesh.roll%></p>
+    <h2>Color : <%=color%></h2>
+    <% if(dipesh.age<18){ %>
+        <h2> Vote nahi de Shakta</h2>
+    <% }else{ %>
+        <h2>vode de shkta hai</h2>
+        <% } %>
+    <% while(flag<25){ %>
+        <h1><%=flag%></h1>
+    <% flag++} %>
+    
+    <h2>Numbers : <%=flag%></h2>
+</body>
+</html>

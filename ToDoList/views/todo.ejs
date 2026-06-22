@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Keep Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f1f3f4;
+            padding: 30px;
+        }
+
+        /* Input Area */
+
+        .note-composer {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .input-box {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .input-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 16px;
+            font-size: 16px;
+        }
+
+        .input-box button {
+            border: none;
+            background: #fbbc04;
+            color: #202124;
+            padding: 0 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .input-box button:hover {
+            background: #f9ab00;
+        }
+
+        /* Notes Area */
+
+        .notes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .task-text {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            min-height: 120px;
+            word-wrap: break-word;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
+            transition: 0.3s;
+        }
+
+        .task-text:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        }
+
+        .notes-container p {
+            text-align: center;
+            grid-column: 1/-1;
+            color: gray;
+            font-size: 18px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            /* buttons ke beech space */
+            margin-top: 15px;
+        }
+
+        .actions a {
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .edit-btn {
+            background-color: #4285f4;
+        }
+
+        .edit-btn:hover {
+            background-color: #3367d6;
+        }
+
+        .delete-btn {
+            background-color: #ea4335;
+        }
+
+        .delete-btn:hover {
+            background-color: #c5221f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="note-composer">
+        <form action="/google_keep" method="POST" class="input-box">
+            <input type="text" name="message" placeholder="Take a note..." required>
+            <button type="submit">Add</button>
+        </form>
+    </div>
+
+    <!-- <div class="notes-container">
+        <% if (alltasks && alltasks.length > 0) { %>
+            <% alltasks.forEach((element, index) => { %>
+                <div class="task-text">
+                    <%= element.message %>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p>No notes yet.</p>
+        <% } %>
+    </div> -->
+
+    <div class="notes-container">
+        <% if(alltasks.length> 0){ %>
+            <% alltasks.forEach((element)=>{ %>
+                <div class="task-card">
+                    <div class="task-text">
+                        <%= element.message %>
+                    </div>
+                    <div class="actions">
+                        <!-- <a href="/edit/<%= element._id %>">
+                        Edit
+                    </a>
+                    <a href="/delete/<%= element._id %>">
+                        Delete
+                    </a> -->
+
+                        <a href="/edit/<%= element._id %>" class="edit-btn">
+                            Edit
+                        </a>
+                        <a href="/delete/<%= element._id %>" class="delete-btn">
+                            Delete
+                        </a>
+                    </div>
+                </div>
+                <% }) <% } %>
+    </div>
+
+</body>
+
+</html>

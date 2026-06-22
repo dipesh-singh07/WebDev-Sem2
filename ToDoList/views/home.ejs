@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f3f4;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-card {
+    width: 100%;
+    max-width: 700px;
+    padding: 20px;
+}
+
+.home-content {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.home-kicker {
+    display: inline-block;
+    background: #feefc3;
+    color: #5f6368;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.home-content h1 {
+    font-size: 2.2rem;
+    color: #202124;
+    margin-bottom: 15px;
+}
+
+.home-content p {
+    color: #5f6368;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.home-content a {
+    display: inline-block;
+    text-decoration: none;
+    background: #fbbc04;
+    color: #202124;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.home-content a:hover {
+    background: #f9ab00;
+    transform: translateY(-2px);
+}
+    </style>
+</head>
+<body>
+    <section class="home-card">
+        <div class="home-content">
+            <div class="home-kicker">Google Keep Theme</div>
+            <h1>This is Home route it</h1>
+            <p>Open the note board and keep everything in one place with the same visual style as the todo page.</p>
+            <a href="http://localhost:3000/createtodo">Google Keep</a>
+        </div>
+    </section>
+</body>
+</html>
